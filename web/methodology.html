@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology - Carbon Compass</title>
+<meta name="description" content="Carbon Compass - projecting available nature-based carbon credits 2026-2050 from the UC Berkeley VROD.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script></head><body>
+<div class="topbar"></div><header class="nav"><div class="wrap">
+<a class="brand" href="index.html"><span class="mark"></span>Carbon&nbsp;Compass</a>
+<nav><a href="market.html">Market</a><a href="where-to-buy.html">Where to Buy</a>
+<a href="projections.html">Projections</a><a href="knowledge.html">Knowledge</a>
+<a href="acr0701.html">Case Study</a><a href="methodology.html" class="active">Methodology</a></nav></div></header><section class="hero"><div class="wrap"><p class="eyebrow">Methods & limits</p><h1>How we did this</h1><p class="lede">The data, the pipeline, and what this analysis cannot tell you.</p></div></section><main class="wrap">
+<div class="card">
+<h3>Data</h3>
+<p>UC Berkeley <strong>Voluntary Registry Offsets Database v2026-08</strong> — one row per project
+across Verra, Gold Standard, ACR, CAR, ART and ISO; through 2026.</p>
+<h3>Pipeline</h3>
+<ol>
+<li><strong>Ingest</strong> the projects CSV and the registry vintage tables (xlsx).</li>
+<li><strong>Clean</strong> numeric columns; treat blanks as missing.</li>
+<li><strong>Feature</strong> nature-based flag, ICVCM CCP alignment, ISO-3 geography.</li>
+<li><strong>Aggregate</strong> by registry, scope, type and country.</li>
+<li><strong>Project</strong> available credits 2026–2050 under four scenarios.</li>
+<li><strong>Extract</strong> methodology categories from free-text protocols.</li>
+</ol>
+<h3>Known limits</h3>
+<ul>
+<li>Recent years (2024–2026) are incomplete — projects are still being verified.</li>
+<li>VROD has no pipeline or price data; buyer-level analysis is not possible from this file.</li>
+<li>CCP alignment is a documented snapshot assumption, not an official determination.</li>
+<li>Only six registries are covered, so the wider market is undercounted.</li>
+</ul>
+<p class="cap">Code: <code>mvp/build_data.py</code> (pipeline) and <code>mvp/build_site.py</code>
+(this site). The site is published from <code>web/</code> via GitHub Pages.</p>
+</div>
+</main><footer class="foot"><div class="wrap">
+<div style="max-width:660px">
+<div class="brandmark"><span class="mark"></span>Carbon Compass</div>
+<p style="margin-top:10px">Capstone project, Master of Climate Solutions, UC Berkeley. Built on UC
+Berkeley <strong>VROD v2026-08</strong> (Verra, Gold Standard, ACR, CAR, ART, ISO), data through 2026.
+Figures are scenarios, not forecasts; nothing here is financial advice.</p></div>
+<div><p><a href="market.html">Market</a><br><a href="where-to-buy.html">Where to Buy</a><br>
+<a href="projections.html">Projections</a><br><a href="acr0701.html">Case Study</a><br>
+<a href="methodology.html">Methodology</a></p></div>
+</div></footer></body></html>
